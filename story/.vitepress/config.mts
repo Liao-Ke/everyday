@@ -1,6 +1,130 @@
+import { existsSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import { generateSidebar } from 'vitepress-sidebar';
 import viteCompression from "vite-plugin-compression";
+
+// ===== 仅编译最近三个月的故事 =====
+// 目录结构：故事/{YYYY}年/{MM}月/{DD}日/*.md（月、日两位补零）
+// 构建时按北京时间计算截止日期并动态生成排除规则，窗口随构建日期自动前移。
+// 项目脚本与 Cloudflare Pages 都在仓库根目录执行，故用 cwd 定位，避免配置打包后 import.meta.url 失真
+const STORY_ROOT = [
+    join(process.cwd(), 'story', '故事'),
+    join(process.cwd(), '故事'),
+].find(candidate => existsSync(candidate))
+const RECENT_MONTHS = 3
+
+// 截止日期（含）：北京时间今天往前推 RECENT_MONTHS 个月；
+// 目标月没有对应日期时（如 5 月 31 日往前推到 2 月）钳制到月末，避免 Date 自动进位多缩窗口。
+function getCutoffDate(months: number) {
+    const now = new Date(Date.now() + 8 * 60 * 60 * 1000) // 固定 UTC+8（中国无夏令时），不受构建机时区影响
+    const totalMonths = now.getUTCFullYear() * 12 + now.getUTCMonth() - months
+    const year = Math.floor(totalMonths / 12)
+    const month = (totalMonths % 12) + 1
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate()
+    return { year, month, day: Math.min(now.getUTCDate(), lastDay) }
+}
+
+const CUTOFF = getCutoffDate(RECENT_MONTHS)
+
+// 判断某个日期是否早于截止日期
+function isOlderThanCutoff(year: number, month: number, day: number) {
+    if (year !== CUTOFF.year) return year < CUTOFF.year
+    if (month !== CUTOFF.month) return month < CUTOFF.month
+    return day < CUTOFF.day
+}
+
+// 扫描实际存在的年/月/日目录，生成两类排除规则：
+// - srcExclude：相对 srcDir 的路径 glob，可精确到日
+// - sidebarExclude：vitepress-sidebar 在每层目录用相对路径匹配，只能用「年/」「月/」目录名；
+//   「01日/」这类模式会在所有月份层级生效而误伤其他月份，故日级别交给后置过滤
+function collectStoryExcludes() {
+    const srcExclude: string[] = []
+    const sidebarExclude: string[] = []
+    if (!STORY_ROOT) return { srcExclude, sidebarExclude }
+
+    for (const yearDir of readdirSync(STORY_ROOT)) {
+        const yearMatch = /^(\d{4})年$/.exec(yearDir)
+        if (!yearMatch) continue
+        const year = Number(yearMatch[1])
+        if (year < CUTOFF.year) {
+            srcExclude.push(`故事/${yearDir}/**`)
+            sidebarExclude.push(`${yearDir}/`)
+            continue
+        }
+        if (year > CUTOFF.year) continue
+
+        const monthsPath = join(STORY_ROOT, yearDir)
+        for (const monthDir of readdirSync(monthsPath)) {
+            const monthMatch = /^(\d{2})月$/.exec(monthDir)
+            if (!monthMatch) continue
+            const month = Number(monthMatch[1])
+            if (month < CUTOFF.month) {
+                srcExclude.push(`故事/${yearDir}/${monthDir}/**`)
+                sidebarExclude.push(`${monthDir}/`)
+                continue
+            }
+            if (month > CUTOFF.month) continue
+
+            const daysPath = join(monthsPath, monthDir)
+            for (const dayDir of readdirSync(daysPath)) {
+                const dayMatch = /^(\d{2})日$/.exec(dayDir)
+                if (!dayMatch) continue
+                if (Number(dayMatch[1]) < CUTOFF.day) {
+                    srcExclude.push(`故事/${yearDir}/${monthDir}/${dayDir}/**`)
+                }
+            }
+        }
+    }
+    return { srcExclude, sidebarExclude }
+}
+
+const { srcExclude: recentStorySrcExclude, sidebarExclude: recentStorySidebarExclude } = collectStoryExcludes()
+
+// 侧边栏后置过滤：剔除截止日之前的条目（补齐日级别精度），空分组一并移除
+type SidebarItem = { text?: string; link?: string; items?: SidebarItem[] }
+
+function isOldStoryLink(link: string) {
+    // 仅作用于「故事」侧边栏；插件生成的是相对链接（2026年/12月/01日/...），base 由 /故事/ 拼接
+    const match = /(\d{4})年\/(\d{2})月\/(\d{2})日\//.exec(link)
+    return !!match && isOlderThanCutoff(Number(match[1]), Number(match[2]), Number(match[3]))
+}
+
+function pruneOldStoryItems(items: SidebarItem[]): SidebarItem[] {
+    return items.flatMap(item => {
+        if (item.items) {
+            const children = pruneOldStoryItems(item.items)
+            if (children.length === 0 && !item.link) return []
+            return [{ ...item, items: children }]
+        }
+        return item.link && isOldStoryLink(item.link) ? [] : [item]
+    })
+}
+
+// 生成侧边栏：词云全部保留；故事按截止日期过滤（年/月目录交给插件，日级别后置过滤）
+const sidebar = generateSidebar([{
+    documentRootPath: '/story',
+    scanStartPath: "词云",
+    resolvePath: "/词云/",
+    basePath: "/词云/",
+    useTitleFromFileHeading: true,
+    useTitleFromFrontmatter: true,
+    collapsed: true,
+}, {
+    documentRootPath: '/story',
+    scanStartPath: "故事",
+    resolvePath: "/故事/",
+    basePath: "/故事/",
+    useTitleFromFileHeading: true,
+    useTitleFromFrontmatter: true,
+    collapsed: true,
+    excludeByGlobPattern: recentStorySidebarExclude
+}]) as Record<string, { items?: SidebarItem[] }>
+
+const storySidebar = sidebar['/故事/']
+if (storySidebar?.items) {
+    storySidebar.items = pruneOldStoryItems(storySidebar.items)
+}
 
 export default defineConfig({
     title: '每日 AI 小故事',
@@ -8,7 +132,7 @@ export default defineConfig({
     lang: 'zh-CN',
     lastUpdated: true,
     cleanUrls: false,
-    srcExclude: ["故事/2025年/08月/23日/星期六_07-19-59.6e8.md", "故事/2025年/08月/24日/星期日_07-20-05.c9a.md"],
+    srcExclude: recentStorySrcExclude,
     sitemap: {
         hostname: 'https://story-aii.pages.dev',
         xslUrl: '/sitemap.xsl',
@@ -138,24 +262,7 @@ export default defineConfig({
         sidebarMenuLabel: '目录',
         returnToTopLabel: '返回顶部',
 
-        sidebar: generateSidebar([{
-            documentRootPath: '/story',
-            scanStartPath: "词云",
-            resolvePath: "/词云/",
-            basePath: "/词云/",
-            useTitleFromFileHeading: true,
-            useTitleFromFrontmatter: true,
-            collapsed: true,
-        }, {
-            documentRootPath: '/story',
-            scanStartPath: "故事",
-            resolvePath: "/故事/",
-            basePath: "/故事/",
-            useTitleFromFileHeading: true,
-            useTitleFromFrontmatter: true,
-            collapsed: true,
-            excludeByGlobPattern: ["**/星期六_07-19-59.6e8.md", "**/星期日_07-20-05.c9a.md"]
-        }]),
+        sidebar: sidebar,
 
         socialLinks: [
             { icon: 'github', link: 'https://github.com/Liao-Ke/everyday' }
