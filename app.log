@@ -44113,3 +44113,26 @@ TypeError: 'NoneType' object is not subscriptable
 2026-12-04 19:29:40,403 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (109.6s)
 2026-12-04 19:29:40,403 - 每日故事 - INFO - 所有模型的生成线程已完成
 2026-12-04 19:29:40,403 - 每日故事 - INFO - 应用程序结束
+2026-12-05 12:06:52,919 - 每日故事 - INFO - 应用程序启动
+2026-12-05 12:06:53,860 - 每日故事 - INFO - 今日金山词霸（open.iciba.com/dsapi）：我不怕风暴，因为我正在学习驾驭我的船。
+2026-12-05 12:06:55,795 - 每日故事 - INFO - 网络搜索成功：[{'intent': 'SEARCH_ALL', 'keywords': '我不怕风暴，因为我正在学习驾驭我的船。', 'query': '我不怕风暴，因为我正在学习驾驭我的船。'}]
+2026-12-05 12:06:55,798 - 每日故事 - INFO - 体验模型->就决定是你了：MiniMax/MiniMax-M2.7
+2026-12-05 12:06:57,469 - 每日故事 - INFO - 可用模型: deepseek_v4_flash, deepseek_v4_pro, doubao, doubao_think, experience_modelscope, gemini, kimi, kimi_k2, qwen, zhipu_4_5_flash, zhipu, zhipu_z1_flash, 排除后: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu
+2026-12-05 12:06:57,469 - 每日故事 - INFO - 开始多线程故事生成，将使用模型: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu，最大并发线程数: 16
+2026-12-05 12:06:57,469 - 每日故事 - INFO - [deepseek_v4_flash] 开始生成
+2026-12-05 12:06:57,469 - 每日故事 - INFO - [deepseek_v4_pro] 开始生成
+2026-12-05 12:06:57,470 - 每日故事 - INFO - [experience_modelscope] 开始生成
+2026-12-05 12:06:57,471 - 每日故事 - INFO - [zhipu_4_5_flash] 开始生成
+2026-12-05 12:06:57,471 - 每日故事 - INFO - [zhipu] 开始生成
+2026-12-05 12:06:58,986 - 每日故事 - ERROR - [experience_modelscope] API 错误，第 1 次重试，等待 60.00s: Error code: 400 - {'error': {'message': 'Model id : MiniMax/MiniMax-M2.7 , has no provider supported', 'request_id': 'd3cfc290-58ce-4f6e-bad5-e764aed1c257'}}
+2026-12-05 12:07:40,470 - 每日故事 - INFO - [deepseek_v4_pro] 生成成功 (43.0s)
+2026-12-05 12:07:47,439 - 每日故事 - INFO - [deepseek_v4_flash] 生成成功 (50.0s)
+2026-12-05 12:07:58,986 - 每日故事 - ERROR - [experience_modelscope] 所有 5 次重试均失败
+2026-12-05 12:07:58,986 - 每日故事 - ERROR - [experience_modelscope] 生成失败
+2026-12-05 12:07:58,986 - 每日故事 - ERROR - [experience_modelscope] 生成失败 (61.5s)
+2026-12-05 12:08:19,067 - 每日故事 - INFO - 下载图片成功: ./story/images/8c3a3a3993034672a50b2ed8e1f38775.jpg
+2026-12-05 12:08:19,074 - 每日故事 - INFO - [zhipu] 更新 index.md 成功
+2026-12-05 12:08:19,074 - 每日故事 - INFO - [zhipu] 生成成功 (81.6s)
+2026-12-05 12:08:47,462 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (110.0s)
+2026-12-05 12:08:47,463 - 每日故事 - INFO - 所有模型的生成线程已完成
+2026-12-05 12:08:47,463 - 每日故事 - INFO - 应用程序结束
