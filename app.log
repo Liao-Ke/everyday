@@ -44136,3 +44136,26 @@ TypeError: 'NoneType' object is not subscriptable
 2026-12-05 12:08:47,462 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (110.0s)
 2026-12-05 12:08:47,463 - 每日故事 - INFO - 所有模型的生成线程已完成
 2026-12-05 12:08:47,463 - 每日故事 - INFO - 应用程序结束
+2026-12-06 11:43:37,688 - 每日故事 - INFO - 应用程序启动
+2026-12-06 11:43:38,734 - 每日故事 - INFO - 今日金山词霸（open.iciba.com/dsapi）：冬夜，不过是换上柔光的白天。
+2026-12-06 11:43:40,502 - 每日故事 - INFO - 网络搜索成功：[{'intent': 'SEARCH_ALL', 'keywords': '冬夜，不过是换上柔光的白天。', 'query': '冬夜，不过是换上柔光的白天。'}]
+2026-12-06 11:43:40,505 - 每日故事 - INFO - 体验模型->就决定是你了：deepseek-ai/DeepSeek-V4-Flash
+2026-12-06 11:43:42,023 - 每日故事 - INFO - 可用模型: deepseek_v4_flash, deepseek_v4_pro, doubao, doubao_think, experience_modelscope, gemini, kimi, kimi_k2, qwen, zhipu_4_5_flash, zhipu, zhipu_z1_flash, 排除后: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu
+2026-12-06 11:43:42,023 - 每日故事 - INFO - 开始多线程故事生成，将使用模型: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu，最大并发线程数: 16
+2026-12-06 11:43:42,023 - 每日故事 - INFO - [deepseek_v4_flash] 开始生成
+2026-12-06 11:43:42,025 - 每日故事 - INFO - [deepseek_v4_pro] 开始生成
+2026-12-06 11:43:42,025 - 每日故事 - INFO - [experience_modelscope] 开始生成
+2026-12-06 11:43:42,026 - 每日故事 - INFO - [zhipu_4_5_flash] 开始生成
+2026-12-06 11:43:42,027 - 每日故事 - INFO - [zhipu] 开始生成
+2026-12-06 11:43:43,288 - 每日故事 - ERROR - [experience_modelscope] API 错误，第 1 次重试，等待 60.00s: Error code: 400 - {'error': {'message': 'Model id : deepseek-ai/DeepSeek-V4-Flash , has no provider supported', 'request_id': 'ae449581-60f8-4e32-a447-fd1c803690af'}}
+2026-12-06 11:44:39,123 - 每日故事 - INFO - [deepseek_v4_pro] 生成成功 (57.1s)
+2026-12-06 11:44:43,288 - 每日故事 - ERROR - [experience_modelscope] 所有 5 次重试均失败
+2026-12-06 11:44:43,288 - 每日故事 - ERROR - [experience_modelscope] 生成失败
+2026-12-06 11:44:43,289 - 每日故事 - ERROR - [experience_modelscope] 生成失败 (61.3s)
+2026-12-06 11:44:48,618 - 每日故事 - INFO - 下载图片成功: ./story/images/ea7611ef3ece43efa02dbe4f1e4d9e6c.jpg
+2026-12-06 11:44:48,630 - 每日故事 - INFO - [zhipu] 更新 index.md 成功
+2026-12-06 11:44:48,630 - 每日故事 - INFO - [zhipu] 生成成功 (66.6s)
+2026-12-06 11:45:05,764 - 每日故事 - INFO - [deepseek_v4_flash] 生成成功 (83.7s)
+2026-12-06 11:45:57,443 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (135.4s)
+2026-12-06 11:45:57,444 - 每日故事 - INFO - 所有模型的生成线程已完成
+2026-12-06 11:45:57,444 - 每日故事 - INFO - 应用程序结束
