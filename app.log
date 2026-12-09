@@ -44205,3 +44205,26 @@ TypeError: 'NoneType' object is not subscriptable
 2026-12-08 16:04:37,379 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (163.6s)
 2026-12-08 16:04:37,380 - 每日故事 - INFO - 所有模型的生成线程已完成
 2026-12-08 16:04:37,380 - 每日故事 - INFO - 应用程序结束
+2026-12-09 15:30:30,226 - 每日故事 - INFO - 应用程序启动
+2026-12-09 15:30:31,158 - 每日故事 - INFO - 今日金山词霸（open.iciba.com/dsapi）：一碗简单的饺子，胜过任何盛宴。
+2026-12-09 15:30:32,697 - 每日故事 - INFO - 网络搜索成功：[{'intent': 'SEARCH_ALL', 'keywords': '一碗简单的饺子，胜过任何盛宴。', 'query': '一碗简单的饺子，胜过任何盛宴。'}]
+2026-12-09 15:30:32,701 - 每日故事 - INFO - 体验模型->就决定是你了：Qwen/Qwen3-Next-80B-A3B-Instruct
+2026-12-09 15:30:33,842 - 每日故事 - INFO - 可用模型: deepseek_v4_flash, deepseek_v4_pro, doubao, doubao_think, experience_modelscope, gemini, kimi, kimi_k2, qwen, zhipu_4_5_flash, zhipu, zhipu_z1_flash, 排除后: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu
+2026-12-09 15:30:33,842 - 每日故事 - INFO - 开始多线程故事生成，将使用模型: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu，最大并发线程数: 16
+2026-12-09 15:30:33,842 - 每日故事 - INFO - [deepseek_v4_flash] 开始生成
+2026-12-09 15:30:33,842 - 每日故事 - INFO - [deepseek_v4_pro] 开始生成
+2026-12-09 15:30:33,843 - 每日故事 - INFO - [experience_modelscope] 开始生成
+2026-12-09 15:30:33,844 - 每日故事 - INFO - [zhipu_4_5_flash] 开始生成
+2026-12-09 15:30:33,844 - 每日故事 - INFO - [zhipu] 开始生成
+2026-12-09 15:30:35,048 - 每日故事 - ERROR - [experience_modelscope] API 错误，第 1 次重试，等待 60.00s: Error code: 400 - {'error': {'message': 'Model id : Qwen/Qwen3-Next-80B-A3B-Instruct , has no provider supported', 'request_id': '521bef9c-51ae-43b0-8a4a-260bb9af0c06'}}
+2026-12-09 15:31:26,923 - 每日故事 - INFO - [deepseek_v4_pro] 生成成功 (53.1s)
+2026-12-09 15:31:35,049 - 每日故事 - ERROR - [experience_modelscope] 所有 5 次重试均失败
+2026-12-09 15:31:35,049 - 每日故事 - ERROR - [experience_modelscope] 生成失败
+2026-12-09 15:31:35,049 - 每日故事 - ERROR - [experience_modelscope] 生成失败 (61.2s)
+2026-12-09 15:31:41,004 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (67.2s)
+2026-12-09 15:32:01,513 - 每日故事 - INFO - [deepseek_v4_flash] 生成成功 (87.7s)
+2026-12-09 15:32:19,242 - 每日故事 - INFO - 下载图片成功: ./story/images/3a59cbdcfa664da5b63769c70a3720db.jpg
+2026-12-09 15:32:19,252 - 每日故事 - INFO - [zhipu] 更新 index.md 成功
+2026-12-09 15:32:19,252 - 每日故事 - INFO - [zhipu] 生成成功 (105.4s)
+2026-12-09 15:32:19,252 - 每日故事 - INFO - 所有模型的生成线程已完成
+2026-12-09 15:32:19,252 - 每日故事 - INFO - 应用程序结束
