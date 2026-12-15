@@ -44349,3 +44349,28 @@ TypeError: 'NoneType' object is not subscriptable
 2026-12-14 18:33:27,395 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (104.0s)
 2026-12-14 18:33:27,396 - 每日故事 - INFO - 所有模型的生成线程已完成
 2026-12-14 18:33:27,396 - 每日故事 - INFO - 应用程序结束
+2026-12-16 00:26:05,894 - 每日故事 - INFO - 应用程序启动
+2026-12-16 00:26:06,960 - 每日故事 - INFO - 今日金山词霸（open.iciba.com/dsapi）：冬日的光，把平常的散步镀成金色。
+2026-12-16 00:26:08,901 - 每日故事 - INFO - 网络搜索成功：[{'intent': 'SEARCH_ALL', 'keywords': '冬日的光，把平常的散步镀成金色。', 'query': '冬日的光，把平常的散步镀成金色。'}]
+2026-12-16 00:26:08,905 - 每日故事 - INFO - 体验模型->就决定是你了：MiniMax/MiniMax-M2.5
+2026-12-16 00:26:10,806 - 每日故事 - INFO - 可用模型: deepseek_v4_flash, deepseek_v4_pro, doubao, doubao_think, experience_modelscope, gemini, kimi, kimi_k2, qwen, zhipu_4_5_flash, zhipu, zhipu_z1_flash, 排除后: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu
+2026-12-16 00:26:10,806 - 每日故事 - INFO - 开始多线程故事生成，将使用模型: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu，最大并发线程数: 16
+2026-12-16 00:26:10,807 - 每日故事 - INFO - [deepseek_v4_flash] 开始生成
+2026-12-16 00:26:10,808 - 每日故事 - INFO - [deepseek_v4_pro] 开始生成
+2026-12-16 00:26:10,809 - 每日故事 - INFO - [experience_modelscope] 开始生成
+2026-12-16 00:26:10,810 - 每日故事 - INFO - [zhipu_4_5_flash] 开始生成
+2026-12-16 00:26:10,811 - 每日故事 - INFO - [zhipu] 开始生成
+2026-12-16 00:26:12,577 - 每日故事 - ERROR - [experience_modelscope] API 错误，第 1 次重试，等待 60.00s: Error code: 400 - {'error': {'message': 'Model id : MiniMax/MiniMax-M2.5 , has no provider supported', 'request_id': '9229d7be-3db8-4547-bdbd-f3687d3a0a22'}}
+2026-12-16 00:26:13,466 - 每日故事 - WARNING - [zhipu_4_5_flash] RateLimit: 第 1 次重试，等待 120.00s: Error code: 429 - {'error': {'code': '1305', 'message': '该模型当前访问量过大，请您稍后再试'}}
+2026-12-16 00:26:48,239 - 每日故事 - INFO - 下载图片成功: ./story/images/509548463b544073a79937d8de688f51.jpg
+2026-12-16 00:26:48,251 - 每日故事 - INFO - [zhipu] 更新 index.md 成功
+2026-12-16 00:26:48,251 - 每日故事 - INFO - [zhipu] 生成成功 (37.4s)
+2026-12-16 00:26:55,369 - 每日故事 - INFO - [deepseek_v4_flash] 生成成功 (44.6s)
+2026-12-16 00:26:57,086 - 每日故事 - INFO - [deepseek_v4_pro] 生成成功 (46.3s)
+2026-12-16 00:27:12,577 - 每日故事 - ERROR - [experience_modelscope] 所有 5 次重试均失败
+2026-12-16 00:27:12,577 - 每日故事 - ERROR - [experience_modelscope] 生成失败
+2026-12-16 00:27:12,577 - 每日故事 - ERROR - [experience_modelscope] 生成失败 (61.8s)
+2026-12-16 00:28:16,227 - 每日故事 - WARNING - [zhipu_4_5_flash] RateLimit: 第 2 次重试，等待 240.00s: Error code: 429 - {'error': {'code': '1305', 'message': '该模型当前访问量过大，请您稍后再试'}}
+2026-12-16 00:34:29,853 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (499.0s)
+2026-12-16 00:34:29,854 - 每日故事 - INFO - 所有模型的生成线程已完成
+2026-12-16 00:34:29,854 - 每日故事 - INFO - 应用程序结束
