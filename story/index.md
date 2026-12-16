@@ -15,7 +15,7 @@ hero:
       link: /故事/2026年/12月/16日/星期三_18-30-58.ff1.md
     - theme: alt
       text: "词云"
-      link: /词云/2026-12-09.md
+      link: /词云/2026-12-16.md
 
 features:
   - title: 每日更新
