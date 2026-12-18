@@ -44426,3 +44426,26 @@ TypeError: 'NoneType' object is not subscriptable
 2026-12-17 11:11:15,434 - 每日故事 - INFO - [zhipu] 生成成功 (438.2s)
 2026-12-17 11:11:15,434 - 每日故事 - INFO - 所有模型的生成线程已完成
 2026-12-17 11:11:15,434 - 每日故事 - INFO - 应用程序结束
+2026-12-18 09:58:43,048 - 每日故事 - INFO - 应用程序启动
+2026-12-18 09:58:44,032 - 每日故事 - INFO - 今日金山词霸（open.iciba.com/dsapi）：手是凉的，茶是热的，明天有着落。
+2026-12-18 09:58:45,970 - 每日故事 - INFO - 网络搜索成功：[{'intent': 'SEARCH_ALL', 'keywords': '手是凉的，茶是热的，明天有着落。', 'query': '手是凉的，茶是热的，明天有着落。'}]
+2026-12-18 09:58:45,973 - 每日故事 - INFO - 体验模型->就决定是你了：MiniMax/MiniMax-M2.5
+2026-12-18 09:58:47,556 - 每日故事 - INFO - 可用模型: deepseek_v4_flash, deepseek_v4_pro, doubao, doubao_think, experience_modelscope, gemini, kimi, kimi_k2, qwen, zhipu_4_5_flash, zhipu, zhipu_z1_flash, 排除后: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu
+2026-12-18 09:58:47,556 - 每日故事 - INFO - 开始多线程故事生成，将使用模型: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu，最大并发线程数: 16
+2026-12-18 09:58:47,556 - 每日故事 - INFO - [deepseek_v4_flash] 开始生成
+2026-12-18 09:58:47,556 - 每日故事 - INFO - [deepseek_v4_pro] 开始生成
+2026-12-18 09:58:47,557 - 每日故事 - INFO - [experience_modelscope] 开始生成
+2026-12-18 09:58:47,558 - 每日故事 - INFO - [zhipu_4_5_flash] 开始生成
+2026-12-18 09:58:47,559 - 每日故事 - INFO - [zhipu] 开始生成
+2026-12-18 09:58:49,275 - 每日故事 - ERROR - [experience_modelscope] API 错误，第 1 次重试，等待 60.00s: Error code: 400 - {'error': {'message': 'Model id : MiniMax/MiniMax-M2.5 , has no provider supported', 'request_id': 'c3f79468-1ee6-49b4-a023-5ab3bfb69381'}}
+2026-12-18 09:59:35,414 - 每日故事 - INFO - 下载图片成功: ./story/images/e7cb00d315a34a48be49c165af266e3e.jpg
+2026-12-18 09:59:35,424 - 每日故事 - INFO - [zhipu] 更新 index.md 成功
+2026-12-18 09:59:35,424 - 每日故事 - INFO - [zhipu] 生成成功 (47.9s)
+2026-12-18 09:59:49,276 - 每日故事 - ERROR - [experience_modelscope] 所有 5 次重试均失败
+2026-12-18 09:59:49,276 - 每日故事 - ERROR - [experience_modelscope] 生成失败
+2026-12-18 09:59:49,276 - 每日故事 - ERROR - [experience_modelscope] 生成失败 (61.7s)
+2026-12-18 10:00:00,326 - 每日故事 - INFO - [deepseek_v4_pro] 生成成功 (72.8s)
+2026-12-18 10:01:28,659 - 每日故事 - INFO - [deepseek_v4_flash] 生成成功 (161.1s)
+2026-12-18 10:01:51,713 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (184.2s)
+2026-12-18 10:01:51,714 - 每日故事 - INFO - 所有模型的生成线程已完成
+2026-12-18 10:01:51,714 - 每日故事 - INFO - 应用程序结束
