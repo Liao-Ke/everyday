@@ -12,7 +12,7 @@ hero:
   actions:
     - theme: brand
       text: "今日故事"
-      link: /故事/2026年/12月/25日/星期五_10-55-50.9e6.md
+      link: /故事/2026年/12月/26日/星期六_10-49-27.b02.md
     - theme: alt
       text: "词云"
       link: /词云/2026-12-23.md
