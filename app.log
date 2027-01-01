@@ -44752,3 +44752,26 @@ TypeError: 'NoneType' object is not subscriptable
 2026-12-31 11:36:54,576 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (502.5s)
 2026-12-31 11:36:54,576 - 每日故事 - INFO - 所有模型的生成线程已完成
 2026-12-31 11:36:54,577 - 每日故事 - INFO - 应用程序结束
+2027-01-01 11:34:26,323 - 每日故事 - INFO - 应用程序启动
+2027-01-01 11:34:27,419 - 每日故事 - INFO - 今日金山词霸（open.iciba.com/dsapi）：干杯！新的一年刚刚解锁。
+2027-01-01 11:34:28,986 - 每日故事 - INFO - 网络搜索成功：[{'intent': 'SEARCH_ALL', 'keywords': '干杯！新的一年刚刚解锁。', 'query': '干杯！新的一年刚刚解锁。'}]
+2027-01-01 11:34:28,990 - 每日故事 - INFO - 体验模型->就决定是你了：deepseek-ai/DeepSeek-V4-Flash
+2027-01-01 11:34:30,209 - 每日故事 - INFO - 可用模型: deepseek_v4_flash, deepseek_v4_pro, doubao, doubao_think, experience_modelscope, gemini, kimi, kimi_k2, qwen, zhipu_4_5_flash, zhipu, zhipu_z1_flash, 排除后: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu
+2027-01-01 11:34:30,209 - 每日故事 - INFO - 开始多线程故事生成，将使用模型: deepseek_v4_flash, deepseek_v4_pro, experience_modelscope, zhipu_4_5_flash, zhipu，最大并发线程数: 16
+2027-01-01 11:34:30,209 - 每日故事 - INFO - [deepseek_v4_flash] 开始生成
+2027-01-01 11:34:30,210 - 每日故事 - INFO - [deepseek_v4_pro] 开始生成
+2027-01-01 11:34:30,211 - 每日故事 - INFO - [experience_modelscope] 开始生成
+2027-01-01 11:34:30,212 - 每日故事 - INFO - [zhipu_4_5_flash] 开始生成
+2027-01-01 11:34:30,213 - 每日故事 - INFO - [zhipu] 开始生成
+2027-01-01 11:34:31,929 - 每日故事 - ERROR - [experience_modelscope] API 错误，第 1 次重试，等待 60.00s: Error code: 400 - {'error': {'message': 'Model id : deepseek-ai/DeepSeek-V4-Flash , has no provider supported', 'request_id': '5e1d1748-ccc7-4759-9a6e-3d81efb3ae13'}}
+2027-01-01 11:35:11,244 - 每日故事 - INFO - 下载图片成功: ./story/images/3b98dc72bc804136b15f0f2afb04ccfa.jpg
+2027-01-01 11:35:11,256 - 每日故事 - INFO - [zhipu] 更新 index.md 成功
+2027-01-01 11:35:11,256 - 每日故事 - INFO - [zhipu] 生成成功 (41.0s)
+2027-01-01 11:35:24,430 - 每日故事 - INFO - [deepseek_v4_pro] 生成成功 (54.2s)
+2027-01-01 11:35:28,981 - 每日故事 - INFO - [deepseek_v4_flash] 生成成功 (58.8s)
+2027-01-01 11:35:31,929 - 每日故事 - ERROR - [experience_modelscope] 所有 5 次重试均失败
+2027-01-01 11:35:31,929 - 每日故事 - ERROR - [experience_modelscope] 生成失败
+2027-01-01 11:35:31,929 - 每日故事 - ERROR - [experience_modelscope] 生成失败 (61.7s)
+2027-01-01 11:35:43,812 - 每日故事 - INFO - [zhipu_4_5_flash] 生成成功 (73.6s)
+2027-01-01 11:35:43,815 - 每日故事 - INFO - 所有模型的生成线程已完成
+2027-01-01 11:35:43,815 - 每日故事 - INFO - 应用程序结束
